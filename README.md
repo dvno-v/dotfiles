@@ -1,56 +1,83 @@
 # dotfiles
 
-My desktop setup for **Arch (including CachyOS) and Fedora** running **KDE Plasma 6**: a flat Gruvbox Material desktop, rofi as the app launcher, kitty with fastfetch, and fish.
+A Gruvbox Material desktop for **KDE Plasma 6** on Arch, CachyOS, Fedora and [openSUSE](#opensuse-tumbleweed-and-leap-16). The clock and CPU/RAM cards use cream text and muted taupe accents. The floating dock uses monochrome icons, and the top bar shows the current track beside a running cat.
 
-| Folder | What it is | Goes to |
+| Folder | Contents | Default destination |
 | --- | --- | --- |
-| `fish/` | [fish](https://fishshell.com/) shell config and aliases | `~/.config/fish/` |
-| `kitty/` | [Kitty](https://sw.kovidgoyal.net/kitty/) terminal (Tokyo Night colours) | `~/.config/kitty/` |
-| `fastfetch/` | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) system info with a custom logo | `~/.config/fastfetch/` |
-| `rofi/` | [rofi](https://github.com/davatorium/rofi) launcher, Gruvbox theme | `~/.config/rofi/` |
-| `kde/` | Plasma style, colour scheme, panel widgets and an install script | `~/.local/share/…` (see [step 5](#5-kde-plasma-gruvbox-flat)) |
+| [kde](kde/) | Plasma theme, colour scheme, eight widgets and installer | `~/.local/share/` |
+| [rofi](rofi/) | App launcher and matching theme | `~/.config/rofi/` |
+| [fish](fish/) | Shell config, prompt settings and aliases | `~/.config/fish/` |
+| [kitty](kitty/) | Terminal with Tokyo Night colours | `~/.config/kitty/` |
+| [fastfetch](fastfetch/) | System information and custom logo | `~/.config/fastfetch/` |
 
-On a fresh install, follow the steps in order. Steps 3 to 6 don't depend on each other, so you can also pick only the parts you want.
+For the desktop alone, install the packages and font, clone the repo and skip to [KDE Plasma](#5-kde-plasma-gruvbox-flat). To keep your current panels, use [the widgets-only install](#keep-your-existing-panels).
 
 ## 1. Install packages
+
+Start with a working Plasma 6 session. The commands below include the optional shell and terminal tools. Run them in Bash.
 
 ### Arch / CachyOS
 
 ```sh
-sudo pacman -S --needed git fish kitty fastfetch eza rofi ttf-jetbrains-mono-nerd qt6-tools flatpak
+sudo pacman -S --needed git fish kitty fastfetch eza rofi ttf-jetbrains-mono-nerd qt6-tools flatpak libksysguard ksystemstats
 ```
 
 ### Fedora (43 or 44)
 
-Start from the Fedora KDE Plasma Desktop edition, then:
+Start from the Fedora KDE Plasma Desktop edition.
 
 ```sh
 sudo dnf install git fish kitty fastfetch eza rofi qt6-qttools
 ```
 
-Fedora doesn't package the JetBrains Mono **Nerd** Font, so install it from the Nerd Fonts release:
+Continue with [the font install](#jetbrains-mono-nerd-font-on-fedora-and-opensuse).
+
+### openSUSE Tumbleweed and Leap 16
+
+Choose KDE Plasma during installation. From a terminal in Plasma, install the shared packages. [`qt6-tools-qdbus`](https://forums.opensuse.org/t/how-to-run-q-dbus-for-qt5-6-from-cli/168068/5) provides the Qt 6 D-Bus client. The CPU/RAM card needs both the KSysGuard QML imports and the sensor service.
 
 ```sh
-mkdir -p ~/.local/share/fonts/JetBrainsMonoNerdFont
-curl -L https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
-    | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNerdFont
-fc-cache -f
+sudo zypper refresh
+sudo zypper install git kitty qt6-tools-qdbus libksysguard6-imports ksystemstats6 curl tar xz fontconfig
 ```
 
-### What each package is for
+Install **one** launcher package. On Tumbleweed, use rofi 2 with native Wayland support.
 
-| Arch | Fedora | Used by |
-| --- | --- | --- |
-| `fish` | `fish` | Shell |
-| `kitty` | `kitty` | Terminal; also pinned in the dock |
-| `fastfetch` | `fastfetch` | Runs when a fish shell opens |
-| `eza` | `eza` | The `ll` alias |
-| `rofi` (2.0 or newer, native Wayland) | `rofi` (2.0 on Fedora 43 and 44) | App launcher on Alt+Space |
-| `ttf-jetbrains-mono-nerd` | manual install above | Font for kitty, rofi, the clock and fastfetch icons |
-| `qt6-tools` | `qt6-qttools` | Provides `qdbus6` / `qdbus-qt6` for the KDE install script |
-| `flatpak` | preinstalled | The `update-all` alias also updates Flatpaks |
+```sh
+sudo zypper install rofi
+```
 
-Plasma's own Wi-Fi, volume, brightness and battery widgets (`plasma-nm`, `plasma-pa`, `powerdevil`) come with a normal Plasma install on both distros.
+On Leap 16, check `zypper info rofi`. For rofi 2 or an X11 session, use the same command as Tumbleweed. For rofi 1.x on Wayland (including [Leap 16.0](https://manpages.opensuse.org/Leap-16.0/rofi-wayland/rofi.1.en.html)), use the Wayland build instead.
+
+```sh
+sudo zypper install rofi-wayland
+```
+
+For the optional fish config, install its tools too.
+
+```sh
+sudo zypper install fish fastfetch eza flatpak
+```
+
+For the optional NVIDIA panel widget, install its dependencies before using `--dgpu`.
+
+```sh
+sudo zypper install python3 plasma5support6 kde-cli-tools6
+```
+
+Install the font below, then follow [step 2](#2-clone-the-repo) and [step 5](#5-kde-plasma-gruvbox-flat). Run the KDE installer as your **regular desktop user**. It finds `qdbus6`, `qdbus-qt6` or the Qt 6 binary under `/usr/lib64/qt6/bin/` or `/usr/lib/qt6/bin/`.
+
+### JetBrains Mono Nerd Font on Fedora and openSUSE
+
+The clock, music controls, rofi and terminal use this font. Skip the download if `fc-list 'JetBrainsMono Nerd Font' family` already lists it.
+
+```sh
+mkdir -p "$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+    | tar -xJ -C "$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+fc-cache -f
+fc-match 'JetBrainsMono Nerd Font'
+```
 
 ## 2. Clone the repo
 
@@ -59,7 +86,7 @@ git clone https://github.com/dvno-v/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
-All commands below run from `~/dotfiles`. The `cp -i` commands ask before replacing a file that already exists.
+Run the remaining commands from the repo root. If you already have a clone, run `git pull --ff-only` there. The `cp -i` commands ask before replacing existing files.
 
 ## 3. fish
 
@@ -69,26 +96,23 @@ cp -i fish/config.fish fish/fish_variables ~/.config/fish/
 chsh -s "$(command -v fish)"
 ```
 
-Log out and back in for the shell change to take effect. CachyOS already uses fish, but its stock `config.fish` loads CachyOS's own fish setup; this one replaces it.
+Log out and back in for the shell change to take effect. On CachyOS, copying this file replaces the stock fish setup.
 
 ### Prompt
 
-The prompt is [Pure](https://github.com/pure-fish/pure): the full path on one line and `❯` on the next, the same as CachyOS's default. CachyOS already has it installed (`fish-pure-prompt`). On Fedora and plain Arch, install it with [fisher](https://github.com/jorgebucaran/fisher):
+[Pure](https://github.com/pure-fish/pure) shows the full path on one line and `❯` on the next. CachyOS ships it as `fish-pure-prompt`. On other systems you can install it with [Fisher](https://github.com/jorgebucaran/fisher).
 
 ```sh
-fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher pure-fish/pure'
+fish -c 'curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher pure-fish/pure'
 ```
 
-Open a new terminal to see it. Without Pure, fish falls back to its default prompt, which this config still sets to show full folder names.
+Open a new terminal to see it. Without Pure, the default prompt also shows full folder names.
 
-What the config adds:
-
-- Runs fastfetch when an interactive shell opens, with no greeting.
-- Full folder names in the prompt (`~/Documents/data/projects`, not `~/D/d/projects`).
-- `ll` (eza with icons), `la`, `l`, `..`, `...`
+- Interactive shells open with Fastfetch and no greeting.
+- `ll` uses eza with icons. Other shortcuts include `la`, `l`, `..` and `...`.
 - `cp`, `mv` and `rm` ask before overwriting or deleting.
-- Git shortcuts: `g`, `gs`, `ga`, `gc "message"`, `gp`, `gl`
-- `update-all` updates system packages (pacman on Arch, dnf on Fedora) and then Flatpaks.
+- Git shortcuts include `g`, `gs`, `ga`, `gc "message"`, `gp`, `gl`.
+- `update-all` uses pacman on Arch, dnf on Fedora, [`zypper dup` on Tumbleweed and `zypper update` on Leap](https://en.opensuse.org/System_Updates). It also updates Flatpaks if installed.
 
 ## 4. kitty and fastfetch
 
@@ -98,55 +122,68 @@ cp -i kitty/kitty.conf ~/.config/kitty/
 cp -i fastfetch/config.jsonc fastfetch/logo.txt ~/.config/fastfetch/
 ```
 
-Fastfetch needs `config.jsonc` and `logo.txt` in the same folder, because the config loads the logo from `~/.config/fastfetch/logo.txt`.
+Fastfetch loads its logo from `~/.config/fastfetch/logo.txt`. Keep both files together.
 
-## 5. KDE Plasma: Gruvbox Flat
+## 5. KDE Plasma Gruvbox Flat
 
-A flat Gruvbox Material desktop:
+### Keep your existing panels
 
-- a full-width top bar with the launcher, numbered workspaces, the active app's name, a centred clock, a running pixel cat (click it to pause) and status icons
-- a floating dock on the left that moves out of the way of windows
-- rofi on <kbd>Alt</kbd>+<kbd>Space</kbd>, while KRunner stays on <kbd>Alt</kbd>+<kbd>F2</kbd>
+This copies or updates the eight widget packages and backs up any previous versions. It leaves the layout, theme and shortcuts alone. You can also use this after pulling updates.
 
-Run this from a terminal **inside your Plasma session** (it talks to the running desktop):
+```sh
+bash kde/install.sh --widgets-only
+```
+
+Log out and back in to refresh loaded widgets. Use **Edit Mode → Add Widgets** to place any new ones. Add **Desktop Clock** and **CPU & RAM** to the desktop. Add **Gruvbox Dock Style** to the same panel as **Icons-Only Task Manager**. The style widget hides itself outside edit mode.
+
+### Install the full desktop
+
+**This replaces all panels across all monitors** with a top bar and left dock on screen 0. It keeps existing desktop widgets, reuses the clock and CPU/RAM cards if present and leaves the wallpaper alone. Run one of the following commands from a terminal inside Plasma.
 
 ```sh
 bash kde/install.sh
 ```
 
-The script:
+For a laptop with a discrete NVIDIA GPU, use this variant to include **dGPU Watch** in the top bar. It needs Python 3, `kstart` and the Plasma 5 Support module for Plasma 6. The widget can quit or restart an application after a second click.
 
-1. Backs up `kdeglobals`, `plasmarc`, `plasmashellrc`, the panel layout, `kwinrc`, `kglobalshortcutsrc` and `~/.config/rofi` to `~/kde-theme-backup-<date>`.
-2. Installs the colour scheme, the `gruvbox-flat` Plasma style, the three custom widgets and the rofi config.
-3. Applies the colour scheme and Plasma style, and turns on KWin blur.
-4. **Replaces all your panels** with the top bar and dock (`kde/layout.js`).
-5. Binds Alt+Space to rofi.
+```sh
+bash kde/install.sh --dgpu
+```
 
-To undo it, copy the files from the backup folder back into `~/.config`, then log out and in.
+The installer applies Gruvbox Flat, enables KWin blur and assigns **Alt+Space** to rofi. **Alt+F2** still opens KRunner. [layout.js](kde/layout.js) builds the new panels before removing the old ones. Plasma may need a logout and login to refresh an already loaded widget.
 
-It was made and tested on Plasma 6.8 (CachyOS). It handles Fedora's different tool names, but hasn't been run on a Fedora machine yet.
-
-### What's in `kde/`
-
-| Path | Installed to |
+| Location | What to expect |
 | --- | --- |
-| `color-schemes/GruvboxFlat.colors` | `~/.local/share/color-schemes/` |
-| `desktoptheme/gruvbox-flat/` | `~/.local/share/plasma/desktoptheme/` |
-| `plasmoids/local.gruvbox.workspaces/` | `~/.local/share/plasma/plasmoids/` (numbered workspaces) |
-| `plasmoids/local.gruvbox.windowtitle/` | `~/.local/share/plasma/plasmoids/` (active app name) |
-| `plasmoids/local.tokyonight.cat/` | `~/.local/share/plasma/plasmoids/` (the running cat) |
-| `applications/rofi-launcher.desktop` | `~/.local/share/applications/` (what Alt+Space runs) |
-| `layout.js` | Run by `install.sh` to build the panels |
+| Desktop | A 320 × 240 clock above a 320 × 208 system monitor. Both have a 92% tint, subtle wallpaper blur and muted `#b3a28b` accents. |
+| Top bar | App launcher, numbered workspaces, active app name, centred clock, Now Playing, Night Cat and available status controls. Click the cat to pause it. |
+| Now Playing | The track title appears when a media player reports a track. Click for artist, album and controls. |
+| Left dock | Default browser, default file manager and Kitty. Gruvbox Dock Style hides unread counts and draws local icons for common apps. Other icons use a tint on accelerated desktops. Audio and progress controls stay available. |
 
-### Not included
+### Backups and recovery
 
-- The wallpaper.
-- GTK app colours: Plasma generates them from the colour scheme automatically.
-- Icons and cursor: these are the stock Breeze Dark and Breeze.
+Each run prints a private backup path under `~/kde-theme-backup-*`. It saves previous widget packages under `data/plasma/plasmoids/`. A full install also backs up existing colour and theme files, the rofi launcher and the affected Plasma, shortcut and rofi settings.
+
+To restore, log out of Plasma and use a text console. Set `backup` to the exact path printed by the run you want to undo. Copy only the directories that exist.
+
+```sh
+backup="$HOME/kde-theme-backup-REPLACE-WITH-YOUR-RUN"
+if [ -d "$backup/config" ]; then cp -a "$backup/config/." "${XDG_CONFIG_HOME:-$HOME/.config}/"; fi
+if [ -d "$backup/data" ]; then cp -a "$backup/data/." "${XDG_DATA_HOME:-$HOME/.local/share}/"; fi
+```
+
+Log back in. Files that were new to this install can remain available in Add Widgets. To remove just the dock styling, remove **Gruvbox Dock Style** in edit mode and keep **Icons-Only Task Manager**.
+
+### Compatibility
+
+The reference desktop runs Plasma 6.8 on CachyOS. The full layout and repeat installs were tested in a virtual Plasma 6.8 session. Fedora and openSUSE remain untested.
+
+- If the dock is missing a launcher, set a default browser and file manager in System Settings and check that Kitty is installed.
+- Dock styling and Now Playing use Plasma internals that can change between releases. The stock task manager still handles launching apps.
+- Software rendering keeps the cards translucent but skips the wallpaper blur. The installer leaves your cursor, system icon theme and wallpaper unchanged.
 
 ## 6. rofi on its own
 
-The KDE script already installs rofi's config. To use rofi without the rest of the KDE setup:
+The full KDE installer already installs rofi's config. For rofi alone, run the following.
 
 ```sh
 mkdir -p ~/.config/rofi/themes

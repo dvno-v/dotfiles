@@ -3,10 +3,10 @@
     "KPlugin": {
         "Id": "local.tokyonight.cat",
         "Name": "Night Cat",
-        "Description": "A tiny Tokyo Night pixel cat. Click to pause or resume its run.",
+        "Description": "A tiny cat galloping along your panel. Click to make it sit or run.",
         "Icon": "face-smile",
         "Category": "Fun and Games",
-        "Version": "1.0.0",
+        "Version": "2.0.0",
         "License": "MIT",
         "Authors": [{"Name": "drv0"}]
     },

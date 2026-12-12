@@ -10,7 +10,7 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
 
     readonly property color fg: "#d4be98"
-    readonly property color dim: "#7c6f64"
+    readonly property color muted: "#a89984"
     readonly property color accent: "#7daea3"
     readonly property int cellWidth: 26
 
@@ -97,7 +97,7 @@ PlasmoidItem {
                     font.family: "JetBrainsMono Nerd Font"
                     font.pointSize: 10
                     font.weight: cell.current ? Font.Bold : Font.Medium
-                    color: cell.current ? root.accent : (cell.busy || cell.containsMouse ? root.fg : root.dim)
+                    color: cell.current ? root.accent : (cell.busy || cell.containsMouse ? root.fg : root.muted)
                 }
                 Rectangle {
                     anchors.bottom: parent.bottom

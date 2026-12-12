@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.gruvbox.dgpu",
+        "Name": "dGPU Watch",
+        "Description": "Shows whether the NVIDIA dGPU is awake and which apps hold it, with restart/quit buttons.",
+        "Icon": "video-card",
+        "Category": "System Information",
+        "Version": "1.0.0",
+        "License": "MIT",
+        "Authors": [{"Name": "drv0"}]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

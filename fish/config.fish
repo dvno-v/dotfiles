@@ -32,10 +32,14 @@ alias gc "git commit -m"
 alias gp "git push"
 alias gl "git log --oneline --graph --decorate"
 
-# Update shortcut (pacman on Arch, dnf on Fedora)
+# Rolling openSUSE snapshots use dup. Leap stays on its current release.
 function update-all
     if command -q pacman
         echo '== Pacman update =='; and sudo pacman -Syu
+    else if command -q zypper; and grep -Eq '^ID="?opensuse-(tumbleweed|slowroll)"?$' /etc/os-release
+        sudo zypper dup
+    else if command -q zypper; and grep -Eq '^ID="?opensuse-leap"?$' /etc/os-release
+        sudo zypper update
     else if command -q dnf
         echo '== DNF update =='; and sudo dnf upgrade --refresh
     end

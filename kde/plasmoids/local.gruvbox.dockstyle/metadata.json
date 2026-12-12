@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.gruvbox.dockstyle",
+        "Name": "Gruvbox Dock Style",
+        "Description": "Warm monochrome icons without unread counts for the Icons-Only Task Manager on this panel.",
+        "Icon": "preferences-desktop-icons",
+        "Category": "Appearance",
+        "Version": "1.0.0",
+        "License": "MIT"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

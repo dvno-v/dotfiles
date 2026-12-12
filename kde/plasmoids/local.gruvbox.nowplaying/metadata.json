@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.gruvbox.nowplaying",
+        "Name": "Now Playing",
+        "Description": "Flat Gruvbox now-playing readout with a popup player.",
+        "Icon": "media-playback-start",
+        "Category": "Multimedia",
+        "Version": "1.0.0",
+        "License": "MIT",
+        "Authors": [{"Name": "drv0"}]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

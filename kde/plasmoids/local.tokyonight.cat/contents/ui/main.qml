@@ -8,13 +8,13 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
     toolTipMainText: "Night Cat"
-    toolTipSubText: "Click to pause or resume"
+    toolTipSubText: "Click to make it sit or run"
     fullRepresentation: Item {
-        implicitWidth: 44
-        implicitHeight: 24
-        Layout.minimumWidth: 44
-        Layout.preferredWidth: 44
-        Layout.maximumWidth: 44
+        implicitWidth: 46
+        implicitHeight: 28
+        Layout.minimumWidth: 46
+        Layout.preferredWidth: 46
+        Layout.maximumWidth: 46
         Layout.minimumHeight: 20
         Cat {
             anchors.fill: parent

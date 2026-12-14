@@ -69,19 +69,15 @@
         add(bar, "org.kde.plasma.panelspacer");
         add(bar, "local.gruvbox.nowplaying");
         add(bar, "local.tokyonight.cat");
-        const status = [
-            "org.kde.plasma.keyboardlayout",
-            "org.kde.plasma.networkmanagement",
-            "org.kde.plasma.brightness",
-            "org.kde.plasma.volume"
-        ];
-        status.forEach(type => {
+        const addIfKnown = type => {
             if (knownWidgetTypes.indexOf(type) >= 0) add(bar, type);
-        });
+        };
+        ["org.kde.plasma.keyboardlayout", "org.kde.plasma.networkmanagement"].forEach(addIfKnown);
+        // Replaces the stock brightness applet; Night Light and keyboard light are in its popup.
+        add(bar, "local.gruvbox.brightness");
+        addIfKnown("org.kde.plasma.volume");
         if (typeof gruvboxDgpu !== "undefined" && gruvboxDgpu) add(bar, "local.gruvbox.dgpu");
-        ["org.kde.plasma.battery", "org.kde.plasma.notifications"].forEach(type => {
-            if (knownWidgetTypes.indexOf(type) >= 0) add(bar, type);
-        });
+        ["org.kde.plasma.battery", "org.kde.plasma.notifications"].forEach(addIfKnown);
 
         dock = makePanel("left", 44);
         dock.alignment = "center";

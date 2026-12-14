@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.gruvbox.brightness",
+        "Name": "Deep Brightness",
+        "Description": "Screen brightness that keeps going below the backlight's minimum with a click-through dimming layer, plus Night Light and keyboard backlight.",
+        "Icon": "brightness-low",
+        "Category": "System Information",
+        "Version": "1.0.0",
+        "License": "MIT",
+        "Authors": [{"Name": "drv0"}]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -4,7 +4,7 @@ A Gruvbox Material desktop for **KDE Plasma 6** on Arch, CachyOS, Fedora and [op
 
 | Folder | Contents | Default destination |
 | --- | --- | --- |
-| [kde](kde/) | Plasma theme, colour scheme, eight widgets and installer | `~/.local/share/` |
+| [kde](kde/) | Plasma theme, colour scheme, nine widgets and installer | `~/.local/share/` |
 | [rofi](rofi/) | App launcher and matching theme | `~/.config/rofi/` |
 | [fish](fish/) | Shell config, prompt settings and aliases | `~/.config/fish/` |
 | [kitty](kitty/) | Terminal with Tokyo Night colours | `~/.config/kitty/` |
@@ -128,13 +128,13 @@ Fastfetch loads its logo from `~/.config/fastfetch/logo.txt`. Keep both files to
 
 ### Keep your existing panels
 
-This copies or updates the eight widget packages and backs up any previous versions. It leaves the layout, theme and shortcuts alone. You can also use this after pulling updates.
+This copies or updates the nine widget packages and backs up any previous versions. It leaves the layout, theme and shortcuts alone. You can also use this after pulling updates.
 
 ```sh
 bash kde/install.sh --widgets-only
 ```
 
-Log out and back in to refresh loaded widgets. Use **Edit Mode → Add Widgets** to place any new ones. Add **Desktop Clock** and **CPU & RAM** to the desktop. Add **Gruvbox Dock Style** to the same panel as **Icons-Only Task Manager**. The style widget hides itself outside edit mode.
+Log out and back in to refresh loaded widgets. Use **Edit Mode → Add Widgets** to place any new ones. Add **Desktop Clock** and **CPU & RAM** to the desktop. Add **Gruvbox Dock Style** to the same panel as **Icons-Only Task Manager**. The style widget hides itself outside edit mode. To dim below Plasma's minimum, replace **Brightness and Color** in your panel with **Deep Brightness**.
 
 ### Install the full desktop
 
@@ -155,8 +155,9 @@ The installer applies Gruvbox Flat, enables KWin blur and assigns **Alt+Space** 
 | Location | What to expect |
 | --- | --- |
 | Desktop | A 320 × 240 clock above a 320 × 208 system monitor. Both have a 92% tint, subtle wallpaper blur and muted `#b3a28b` accents. |
-| Top bar | App launcher, numbered workspaces, active app name, centred clock, Now Playing, Night Cat and available status controls. Click the cat to pause it. |
+| Top bar | App launcher, numbered workspaces, active app name, centred clock, Now Playing, Night Cat, Deep Brightness and available status controls. Click the cat to pause it. |
 | Now Playing | The track title appears when a media player reports a track. Click for artist, album and controls. |
+| Deep Brightness | The slider keeps going past the backlight's minimum. Left of the notch, a click-through black layer darkens the screen further. Scroll the sun icon to adjust, middle-click to toggle the extra dim, or press the brightness-up key to clear it. The popup also has Night Light and keyboard backlight controls. |
 | Left dock | Default browser, default file manager and Kitty. Gruvbox Dock Style hides unread counts and draws local icons for common apps. Other icons use a tint on accelerated desktops. Audio and progress controls stay available. |
 
 ### Backups and recovery
@@ -179,6 +180,7 @@ The reference desktop runs Plasma 6.8 on CachyOS. The full layout and repeat ins
 
 - If the dock is missing a launcher, set a default browser and file manager in System Settings and check that Kitty is installed.
 - Dock styling and Now Playing use Plasma internals that can change between releases. The stock task manager still handles launching apps.
+- Deep Brightness draws its extra dim as a layer over each screen, so it appears in screenshots and screen shares. The cursor and lock screen stay at normal brightness, and a Plasma restart clears the dim.
 - Software rendering keeps the cards translucent but skips the wallpaper blur. The installer leaves your cursor, system icon theme and wallpaper unchanged.
 
 ## 6. rofi on its own
